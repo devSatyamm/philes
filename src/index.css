@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --philes-bg: #f8fafc;
+    --philes-bg: #f7f9fc;
     --philes-surface: #ffffff;
     --philes-card: #ffffff;
     --philes-card-hover: #f1f5f9;
@@ -15,11 +15,6 @@
 
   body {
     background-color: var(--philes-bg);
-    background-image: url('./assets/bg-light.jpg');
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
     color: var(--philes-text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;

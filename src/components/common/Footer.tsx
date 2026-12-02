@@ -7,7 +7,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white/80 backdrop-blur-md">
+    <footer className="mt-16 border-t border-slate-200 bg-white">
       <div className="max-w-[1180px] mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
           {/* Column 1: Brand & Mission (5 cols) */}

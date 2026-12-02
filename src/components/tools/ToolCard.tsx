@@ -20,7 +20,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool, onClick }) => {
           onClick(tool);
         }
       }}
-      className="group relative bg-white/85 backdrop-blur-xl hover:bg-white border border-slate-200 hover:border-slate-300 rounded-2xl p-5 sm:p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] hover:shadow-md cursor-pointer transition-all duration-200 flex flex-col justify-between min-h-[170px]"
+      className="group relative bg-white hover:bg-white border border-slate-200 hover:border-blue-300/80 rounded-2xl p-5 sm:p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)] hover:shadow-md cursor-pointer transition-all duration-200 flex flex-col justify-between min-h-[170px]"
     >
       <div>
         {/* Top: Icon Badge & subtle arrow */}

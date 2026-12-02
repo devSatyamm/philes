@@ -8,7 +8,6 @@ import { DevTools } from './components/devtools/DevTools';
 import { ArchiveManager } from './components/archive/ArchiveManager';
 import { Footer } from './components/common/Footer';
 import { networkMonitor } from './services/networkMonitor';
-import bgLight from './assets/bg-light.jpg';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<string>('home');
@@ -35,61 +34,50 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen text-slate-900 flex flex-col antialiased selection:bg-blue-600/20 selection:text-blue-900 overflow-x-hidden">
-      {/* Clean Light Ambient Wallpaper */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url(${bgLight})`,
-        }}
-      />
+    <div className="min-h-screen bg-[#f7f9fc] text-slate-900 flex flex-col antialiased selection:bg-blue-600/20 selection:text-blue-900 overflow-x-hidden">
+      {/* Top Navigation Bar */}
+      <Header activeTab={activeTab} onNavigate={handleNavigate} />
 
-      {/* Main Interactive App Container */}
-      <div className="relative z-10 flex-1 flex flex-col min-h-screen bg-transparent">
-        {/* Top Navigation Bar */}
-        <Header activeTab={activeTab} onNavigate={handleNavigate} />
+      {/* Full-Width Dynamic Viewport Container */}
+      <main className="flex-1 flex flex-col justify-between">
+        <div className="flex-1">
+          {activeTab === 'home' && (
+            <HomePage
+              onNavigate={handleNavigate}
+              presetTargetFormat={presetTargetFormat}
+            />
+          )}
 
-        {/* Full-Width Dynamic Viewport Container */}
-        <main className="flex-1 flex flex-col justify-between">
-          <div className="flex-1">
-            {activeTab === 'home' && (
-              <HomePage
-                onNavigate={handleNavigate}
-                presetTargetFormat={presetTargetFormat}
-              />
-            )}
+          {activeTab === 'all-tools' && (
+            <AllToolsPage onNavigate={handleNavigate} />
+          )}
 
-            {activeTab === 'all-tools' && (
-              <AllToolsPage onNavigate={handleNavigate} />
-            )}
+          {activeTab === 'settings' && (
+            <Settings />
+          )}
 
-            {activeTab === 'settings' && (
-              <Settings />
-            )}
+          {activeTab === 'pdf-tools' && (
+            <div className="max-w-[1120px] mx-auto py-4 px-2 sm:px-4">
+              <PdfToolkit initialMode={activeSubTab as any} />
+            </div>
+          )}
 
-            {activeTab === 'pdf-tools' && (
-              <div className="max-w-[1120px] mx-auto py-4 px-2 sm:px-4">
-                <PdfToolkit initialMode={activeSubTab as any} />
-              </div>
-            )}
+          {activeTab === 'devtools' && (
+            <div className="max-w-[1120px] mx-auto py-4 px-2 sm:px-4">
+              <DevTools initialTab={activeSubTab as any} />
+            </div>
+          )}
 
-            {activeTab === 'devtools' && (
-              <div className="max-w-[1120px] mx-auto py-4 px-2 sm:px-4">
-                <DevTools initialTab={activeSubTab as any} />
-              </div>
-            )}
+          {activeTab === 'archive' && (
+            <div className="max-w-[1120px] mx-auto py-4 px-2 sm:px-4">
+              <ArchiveManager initialTab={activeSubTab as any} />
+            </div>
+          )}
+        </div>
 
-            {activeTab === 'archive' && (
-              <div className="max-w-[1120px] mx-auto py-4 px-2 sm:px-4">
-                <ArchiveManager initialTab={activeSubTab as any} />
-              </div>
-            )}
-          </div>
-
-          {/* Persistent Global Footer */}
-          <Footer onNavigate={handleNavigate} />
-        </main>
-      </div>
+        {/* Persistent Global Footer */}
+        <Footer onNavigate={handleNavigate} />
+      </main>
     </div>
   );
 }

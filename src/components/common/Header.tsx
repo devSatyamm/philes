@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Download,
   ChevronDown,
   Menu,
   X,
@@ -13,24 +12,11 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ onNavigate, activeTab }) => {
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [isInstalled, setIsInstalled] = useState<boolean>(false);
   const [pdfMenuOpen, setPdfMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pdfMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-    };
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-
-    if (window.matchMedia('(display-mode: standalone)').matches) {
-      setIsInstalled(true);
-    }
-
     const handleClickOutside = (e: MouseEvent) => {
       if (pdfMenuRef.current && !pdfMenuRef.current.contains(e.target as Node)) {
         setPdfMenuOpen(false);
@@ -39,23 +25,9 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, activeTab }) => {
     document.addEventListener('mousedown', handleClickOutside);
 
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
-
-  const handleInstallClick = async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        setIsInstalled(true);
-        setDeferredPrompt(null);
-      }
-    } else {
-      alert('Philes is PWA ready. To install, use "Install App" or your browser\'s address bar install icon.');
-    }
-  };
 
   const navigateAndClose = (tab: string, subTab?: string) => {
     setPdfMenuOpen(false);
@@ -118,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, activeTab }) => {
               )}
             </button>
 
-            {/* PDF Tools Dropdown (Adobe style) */}
+            {/* PDF Tools Dropdown */}
             <div ref={pdfMenuRef} className="relative h-full flex items-center">
               <button
                 onClick={() => setPdfMenuOpen((prev) => !prev)}
@@ -174,19 +146,8 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, activeTab }) => {
           </nav>
         </div>
 
-        {/* Right: Actions */}
+        {/* Right: Settings & Mobile Menu */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {!isInstalled && (
-            <button
-              onClick={handleInstallClick}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 transition-colors"
-              title="Install as desktop utility application"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Install App</span>
-            </button>
-          )}
-
           <button
             onClick={() => navigateAndClose('settings')}
             className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${

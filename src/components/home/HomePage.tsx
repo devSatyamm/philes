@@ -352,7 +352,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, presetTargetForm
             className={`relative rounded-2xl border transition-all p-10 sm:p-14 text-center flex flex-col items-center justify-center cursor-pointer shadow-sm ${
               isDragging
                 ? 'border-blue-500 bg-blue-50/90'
-                : 'border-slate-200 bg-white/85 backdrop-blur-xl hover:border-slate-300 hover:bg-white'
+                : 'border-slate-200 bg-white hover:border-blue-300 hover:shadow-md'
             }`}
           >
             <input
@@ -391,7 +391,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, presetTargetForm
 
         {/* Active Upload Queue (if any files added) */}
         {tasks.length > 0 && (
-          <div className="mt-8 space-y-4 rounded-2xl border border-slate-200/80 bg-white/70 backdrop-blur-xl p-4 sm:p-5 shadow-sm animate-in fade-in">
+          <div className="mt-8 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm animate-in fade-in">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-slate-800">
@@ -618,7 +618,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, presetTargetForm
               value={toolSearch}
               onChange={(e) => setToolSearch(e.target.value)}
               placeholder="Search tools..."
-              className="w-full h-8 pl-8 pr-3 bg-white/70 backdrop-blur-md border border-slate-200/80 focus:border-blue-500/50 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none shadow-sm transition-colors"
+              className="w-full h-8 pl-8 pr-3 bg-white border border-slate-200 focus:border-blue-500/50 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none shadow-sm transition-colors"
             />
           </div>
         </div>
@@ -632,7 +632,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, presetTargetForm
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 toolCategory === cat.id
                   ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-white/85 backdrop-blur-md text-slate-600 hover:text-slate-900 hover:bg-white border border-slate-200'
+                  : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-slate-200'
               }`}
             >
               {cat.label}
@@ -642,7 +642,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, presetTargetForm
 
         {/* The 5-Column Cards Grid */}
         {filteredTools.length === 0 ? (
-          <div className="p-14 text-center text-xs text-slate-500 bg-white/70 backdrop-blur-md rounded-2xl border border-slate-200/80">
+          <div className="p-14 text-center text-xs text-slate-500 bg-white rounded-2xl border border-slate-200">
             No tools found matching &quot;{toolSearch}&quot;.
           </div>
         ) : (

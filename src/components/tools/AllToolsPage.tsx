@@ -77,7 +77,7 @@ export const AllToolsPage: React.FC<AllToolsPageProps> = ({ onNavigate }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by format, tool name, or capability..."
-              className="w-full h-9 pl-9 pr-4 bg-white/85 backdrop-blur-md border border-slate-200 focus:border-blue-500/50 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none shadow-sm transition-colors"
+              className="w-full h-9 pl-9 pr-4 bg-white border border-slate-200 focus:border-blue-500/50 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none shadow-sm transition-colors"
             />
           </div>
           <span className="text-xs text-slate-400 font-mono">
@@ -94,7 +94,7 @@ export const AllToolsPage: React.FC<AllToolsPageProps> = ({ onNavigate }) => {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 activeCategory === cat.id
                   ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-white/85 backdrop-blur-md text-slate-600 hover:text-slate-900 hover:bg-white border border-slate-200'
+                  : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-slate-200'
               }`}
             >
               {cat.label}
@@ -105,7 +105,7 @@ export const AllToolsPage: React.FC<AllToolsPageProps> = ({ onNavigate }) => {
 
       {/* Grid of Tool Cards (5 columns on desktop) */}
       {filteredTools.length === 0 ? (
-        <div className="p-16 text-center text-xs text-slate-500 bg-white/70 backdrop-blur-md rounded-2xl border border-slate-200/80">
+        <div className="p-16 text-center text-xs text-slate-500 bg-white rounded-2xl border border-slate-200">
           No tools found matching &quot;{searchQuery}&quot;.
         </div>
       ) : (
