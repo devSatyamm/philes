@@ -56,7 +56,7 @@ export const ToolCardBadge: React.FC<ToolCardBadgeProps> = ({ id, size = 48 }) =
   if (id === 'pdf-to-word' || id === 'pdf-to-docx') {
     return (
       <div className="relative w-12 h-12 group-hover:scale-105 transition-transform duration-200">
-        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-600 dark:text-blue-400">
+        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-600">
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M7 7l10 10m0-6v6h-6" />
           </svg>
@@ -72,7 +72,7 @@ export const ToolCardBadge: React.FC<ToolCardBadgeProps> = ({ id, size = 48 }) =
   if (id === 'pdf-to-powerpoint' || id === 'pdf-to-pptx') {
     return (
       <div className="relative w-12 h-12 group-hover:scale-105 transition-transform duration-200">
-        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-orange-100 dark:bg-orange-950/70 border border-orange-200 dark:border-orange-800 flex items-center justify-center text-orange-600 dark:text-orange-400">
+        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-orange-100 border border-orange-200 flex items-center justify-center text-orange-600">
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M7 7l10 10m0-6v6h-6" />
           </svg>
@@ -88,7 +88,7 @@ export const ToolCardBadge: React.FC<ToolCardBadgeProps> = ({ id, size = 48 }) =
   if (id === 'pdf-to-excel' || id === 'pdf-to-xlsx') {
     return (
       <div className="relative w-12 h-12 group-hover:scale-105 transition-transform duration-200">
-        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-600">
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M7 7l10 10m0-6v6h-6" />
           </svg>
@@ -104,7 +104,7 @@ export const ToolCardBadge: React.FC<ToolCardBadgeProps> = ({ id, size = 48 }) =
   if (id === 'word-to-pdf' || id === 'docx-to-pdf' || id === 'doc-to-pdf') {
     return (
       <div className="relative w-12 h-12 group-hover:scale-105 transition-transform duration-200">
-        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/60 border border-blue-200 dark:border-blue-700 flex items-center justify-center text-[#2b579a] dark:text-blue-300 font-extrabold text-[15px]">
+        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-blue-100 border border-blue-200 flex items-center justify-center text-[#2b579a] font-extrabold text-[15px]">
           W
         </div>
         <div className="absolute bottom-0 right-0 w-8 h-8 rounded-lg bg-[#2b579a] flex items-center justify-center text-white shadow-sm">
@@ -120,7 +120,7 @@ export const ToolCardBadge: React.FC<ToolCardBadgeProps> = ({ id, size = 48 }) =
   if (id === 'powerpoint-to-pdf' || id === 'pptx-to-pdf') {
     return (
       <div className="relative w-12 h-12 group-hover:scale-105 transition-transform duration-200">
-        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-orange-100 dark:bg-orange-900/60 border border-orange-200 dark:border-orange-700 flex items-center justify-center text-[#d24726] dark:text-orange-300 font-extrabold text-[15px]">
+        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-orange-100 border border-orange-200 flex items-center justify-center text-[#d24726] font-extrabold text-[15px]">
           P
         </div>
         <div className="absolute bottom-0 right-0 w-8 h-8 rounded-lg bg-[#d24726] flex items-center justify-center text-white shadow-sm">
@@ -136,7 +136,7 @@ export const ToolCardBadge: React.FC<ToolCardBadgeProps> = ({ id, size = 48 }) =
   if (id === 'excel-to-pdf' || id === 'xlsx-to-pdf' || id === 'csv-to-pdf') {
     return (
       <div className="relative w-12 h-12 group-hover:scale-105 transition-transform duration-200">
-        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center text-[#217346] dark:text-emerald-300 font-extrabold text-[15px]">
+        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center text-[#217346] font-extrabold text-[15px]">
           X
         </div>
         <div className="absolute bottom-0 right-0 w-8 h-8 rounded-lg bg-[#217346] flex items-center justify-center text-white shadow-sm">
@@ -167,7 +167,7 @@ export const ToolCardBadge: React.FC<ToolCardBadgeProps> = ({ id, size = 48 }) =
   if (id.includes('to-pdf') && (id.includes('jpg') || id.includes('png') || id.includes('webp') || id.includes('svg') || id.includes('image') || id.includes('bmp') || id.includes('tiff') || id.includes('heic'))) {
     return (
       <div className="relative w-12 h-12 group-hover:scale-105 transition-transform duration-200">
-        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-rose-100 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 flex items-center justify-center text-rose-600 dark:text-rose-400">
+        <div className="absolute top-0 left-0 w-8 h-8 rounded-lg bg-rose-100 border border-rose-200 flex items-center justify-center text-rose-600">
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <rect x="3" y="3" width="18" height="18" rx="2" />
             <circle cx="8.5" cy="8.5" r="1.5" />

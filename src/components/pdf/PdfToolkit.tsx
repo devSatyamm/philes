@@ -145,16 +145,16 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
     <div className="space-y-6 max-w-[1120px] mx-auto pb-16">
       {/* Title */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-800 flex items-center gap-2">
           PDF Toolkit
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+        <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
           Perform high-speed client-side PDF operations with zero server communication.
         </p>
       </div>
 
       {/* Tool Selector Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-200 dark:border-white/[0.08] pb-3">
+      <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-200 pb-3">
         {[
           { id: 'merge', label: 'Merge PDFs', icon: Layers },
           { id: 'split', label: 'Split & Extract', icon: Scissors },
@@ -177,7 +177,7 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 isActive
                   ? 'bg-blue-600 text-white font-semibold shadow-sm'
-                  : 'bg-white dark:bg-[#14161f] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.04] border border-slate-200 dark:border-white/[0.06]'
+                  : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -191,12 +191,12 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: File Ingestion */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="p-5 rounded-2xl bg-white dark:bg-[#14161f] border border-slate-200 dark:border-white/[0.08] shadow-sm dark:shadow-none space-y-4">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
               {mode === 'merge' ? 'Select 2 or more PDF documents' : 'Select a PDF document'}
             </h2>
 
-            <div className="border border-dashed border-slate-300 dark:border-white/[0.1] rounded-xl p-8 text-center hover:border-blue-400 transition-colors cursor-pointer bg-slate-50/50 dark:bg-[#181b26]/50">
+            <div className="border border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-blue-400 transition-colors cursor-pointer bg-slate-50/50">
               <input
                 type="file"
                 id="pdf-tool-files"
@@ -206,8 +206,8 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
                 className="hidden"
               />
               <label htmlFor="pdf-tool-files" className="cursor-pointer flex flex-col items-center">
-                <UploadCloud className="w-8 h-8 text-blue-500 dark:text-blue-400 mb-2" />
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <UploadCloud className="w-8 h-8 text-blue-500 mb-2" />
+                <span className="text-xs font-semibold text-slate-800">
                   Choose PDF file(s) from your device
                 </span>
                 <span className="text-[11px] text-slate-500 mt-0.5">
@@ -224,7 +224,7 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
                     Selected Files ({files.length})
                   </span>
                   {mode === 'merge' && files.length > 1 && (
-                    <span className="text-[11px] text-blue-600 dark:text-blue-400 font-medium">
+                    <span className="text-[11px] text-blue-600 font-medium">
                       Use arrows to adjust merge order
                     </span>
                   )}
@@ -233,11 +233,11 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
                   {files.map((file, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-lg bg-slate-50 dark:bg-[#181b26] border border-slate-200 dark:border-white/[0.06] flex items-center justify-between text-xs text-slate-800 dark:text-slate-200"
+                      className="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-xs text-slate-800"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         {mode === 'merge' && (
-                          <span className="w-5 h-5 rounded bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                          <span className="w-5 h-5 rounded bg-blue-100 text-blue-700 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
                             {idx + 1}
                           </span>
                         )}
@@ -247,22 +247,22 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
                       </div>
                       <div className="flex items-center gap-1 shrink-0 ml-2">
                         {mode === 'merge' && files.length > 1 && (
-                          <div className="flex items-center bg-white dark:bg-[#14161f] border border-slate-200 dark:border-white/[0.08] rounded-md overflow-hidden mr-1 shadow-sm">
+                          <div className="flex items-center bg-white border border-slate-200 rounded-md overflow-hidden mr-1 shadow-sm">
                             <button
                               type="button"
                               onClick={() => moveFile(idx, -1)}
                               disabled={idx === 0}
-                              className="p-1 text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-white/[0.05] disabled:opacity-25 disabled:hover:bg-transparent"
+                              className="p-1 text-slate-500 hover:text-blue-600 hover:bg-slate-100 disabled:opacity-25 disabled:hover:bg-transparent"
                               title="Move up in merge sequence"
                             >
                               <ArrowUp className="w-3.5 h-3.5" />
                             </button>
-                            <div className="w-[1px] h-3 bg-slate-200 dark:bg-white/[0.08]" />
+                            <div className="w-[1px] h-3 bg-slate-200" />
                             <button
                               type="button"
                               onClick={() => moveFile(idx, 1)}
                               disabled={idx === files.length - 1}
-                              className="p-1 text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-white/[0.05] disabled:opacity-25 disabled:hover:bg-transparent"
+                              className="p-1 text-slate-500 hover:text-blue-600 hover:bg-slate-100 disabled:opacity-25 disabled:hover:bg-transparent"
                               title="Move down in merge sequence"
                             >
                               <ArrowDown className="w-3.5 h-3.5" />
@@ -287,13 +287,13 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
 
         {/* Right Column: Settings & Execute */}
         <div className="space-y-4">
-          <div className="p-5 rounded-2xl bg-white dark:bg-[#14161f] border border-slate-200 dark:border-white/[0.08] shadow-sm dark:shadow-none space-y-4">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">Tool Settings</h2>
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700">Tool Settings</h2>
 
             {mode === 'compress' && (
               <div className="space-y-1.5">
-                <label className="text-xs text-slate-700 dark:text-slate-300 font-medium">Optimization Level</label>
-                <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-[11px] text-emerald-800 dark:text-emerald-300 leading-relaxed">
+                <label className="text-xs text-slate-700 font-medium">Optimization Level</label>
+                <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800 leading-relaxed">
                   Stream recompression enabled. Removes orphan objects, optimizes internal streams, and reduces memory overhead.
                 </div>
               </div>
@@ -301,13 +301,13 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
 
             {mode === 'split' && (
               <div className="space-y-1.5">
-                <label className="text-xs text-slate-700 dark:text-slate-300 font-medium">Page Range to Extract</label>
+                <label className="text-xs text-slate-700 font-medium">Page Range to Extract</label>
                 <input
                   type="text"
                   value={splitRange}
                   onChange={(e) => setSplitRange(e.target.value)}
                   placeholder="e.g. 1-3, 5, 8-10"
-                  className="w-full bg-slate-50 dark:bg-[#181b26] border border-slate-200 dark:border-white/[0.08] rounded-lg px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500 font-mono"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-blue-500 font-mono"
                 />
                 <p className="text-[11px] text-slate-500">Comma-separated page numbers or dash ranges.</p>
               </div>
@@ -315,7 +315,7 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
 
             {mode === 'rotate' && (
               <div className="space-y-1.5">
-                <label className="text-xs text-slate-700 dark:text-slate-300 font-medium">Clockwise Rotation</label>
+                <label className="text-xs text-slate-700 font-medium">Clockwise Rotation</label>
                 <div className="grid grid-cols-3 gap-2">
                   {[90, 180, 270].map((deg) => (
                     <button
@@ -324,8 +324,8 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
                       onClick={() => setRotateAngle(deg as any)}
                       className={`py-1.5 rounded-lg text-xs font-medium border ${
                         rotateAngle === deg
-                          ? 'bg-blue-50 dark:bg-blue-600/20 text-blue-600 dark:text-blue-400 border-blue-500/40 font-semibold'
-                          : 'bg-slate-50 dark:bg-[#181b26] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.04]'
+                          ? 'bg-blue-50 text-blue-600 border-blue-500/40 font-semibold'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
                       {deg}°
@@ -337,13 +337,13 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
 
             {mode === 'delete' && (
               <div className="space-y-1.5">
-                <label className="text-xs text-slate-700 dark:text-slate-300 font-medium">Pages to Delete</label>
+                <label className="text-xs text-slate-700 font-medium">Pages to Delete</label>
                 <input
                   type="text"
                   value={deletePagesRange}
                   onChange={(e) => setDeletePagesRange(e.target.value)}
                   placeholder="e.g. 2, 4-6"
-                  className="w-full bg-slate-50 dark:bg-[#181b26] border border-slate-200 dark:border-white/[0.08] rounded-lg px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500 font-mono"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-blue-500 font-mono"
                 />
                 <p className="text-[11px] text-slate-500">Pages specified will be completely removed.</p>
               </div>
@@ -352,12 +352,12 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
             {mode === 'watermark' && (
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs text-slate-700 dark:text-slate-300 font-medium">Watermark Text</label>
+                  <label className="text-xs text-slate-700 font-medium">Watermark Text</label>
                   <input
                     type="text"
                     value={watermarkText}
                     onChange={(e) => setWatermarkText(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-[#181b26] border border-slate-200 dark:border-white/[0.08] rounded-lg px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500 font-medium"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-blue-500 font-medium"
                   />
                 </div>
                 <div className="space-y-1">
@@ -380,11 +380,11 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
 
             {mode === 'numbers' && (
               <div className="space-y-1.5">
-                <label className="text-xs text-slate-700 dark:text-slate-300 font-medium">Position on Page</label>
+                <label className="text-xs text-slate-700 font-medium">Position on Page</label>
                 <select
                   value={pageNumberPosition}
                   onChange={(e) => setPageNumberPosition(e.target.value as any)}
-                  className="w-full bg-slate-50 dark:bg-[#181b26] border border-slate-200 dark:border-white/[0.08] rounded-lg px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none"
                 >
                   <option value="bottom-center">Bottom Center (Standard)</option>
                   <option value="bottom-right">Bottom Right</option>
@@ -409,15 +409,15 @@ export const PdfToolkit: React.FC<PdfToolkitProps> = ({ initialMode = 'merge' })
             {/* Result Box */}
             {resultBlob && (
               <div className="p-3.5 rounded-lg bg-emerald-500/[0.08] border border-emerald-500/20 space-y-2.5">
-                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                <div className="flex items-center gap-2 text-emerald-600 text-xs font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>PDF Processed Successfully</span>
                 </div>
-                <p className="text-[11px] text-slate-700 dark:text-slate-300 truncate font-mono">{resultBlob.fileName}</p>
+                <p className="text-[11px] text-slate-700 truncate font-mono">{resultBlob.fileName}</p>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setPreviewBlob(resultBlob)}
-                    className="flex-1 py-1.5 rounded-md bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center justify-center gap-1"
+                    className="flex-1 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium flex items-center justify-center gap-1"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Preview</span>

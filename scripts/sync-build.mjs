@@ -57,3 +57,4 @@ for (const file of distFiles) {
 }
 
 console.log('✓ Successfully synchronized production bundles to /docs and /root!');
+

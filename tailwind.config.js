@@ -2,26 +2,27 @@
 export default {
   content: [
     "./index.html",
+    "./index.source.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        forge: {
-          bg: '#0d0e12', // Deep charcoal
-          surface: '#14161f',
-          card: '#181b26',
-          cardHover: '#1f2330',
-          border: 'rgba(255, 255, 255, 0.08)',
-          borderSubtle: 'rgba(255, 255, 255, 0.05)',
-          borderHover: 'rgba(255, 255, 255, 0.16)',
-          accent: '#3b82f6',
-          accentHover: '#2563eb',
+        philes: {
+          bg: '#f8fafc',
+          surface: '#ffffff',
+          card: '#ffffff',
+          cardHover: '#f1f5f9',
+          border: 'rgba(203, 213, 225, 0.85)',
+          borderSubtle: 'rgba(226, 232, 240, 0.7)',
+          borderHover: 'rgba(148, 163, 184, 0.9)',
+          accent: '#2563eb',
+          accentHover: '#1d4ed8',
           emerald: '#10b981',
           amber: '#f59e0b',
           rose: '#ef4444',
-          textMuted: '#94a3b8',
+          textMuted: '#475569',
           textSubtle: '#64748b',
         }
       },
@@ -30,8 +31,8 @@ export default {
         mono: ['JetBrains Mono', 'Fira Code', 'monospace']
       },
       boxShadow: {
-        'subtle': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-        'elevated': '0 4px 20px -2px rgba(0, 0, 0, 0.25)',
+        'subtle': '0 1px 2px 0 rgba(15, 23, 42, 0.05)',
+        'elevated': '0 4px 20px -2px rgba(15, 23, 42, 0.08)',
       }
     },
   },

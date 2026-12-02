@@ -21,7 +21,7 @@ const DB_NAME = 'philes_database';
 const DB_VERSION = 1;
 
 const DEFAULT_SETTINGS: UserSettings = {
-  theme: 'dark',
+  theme: 'light',
   defaultImageQuality: 0.85,
   defaultImageFormat: 'webp',
   autoDownloadOnComplete: false,
@@ -168,7 +168,7 @@ class StorageService {
     try {
       const db = await this.getDB();
       const saved = await db.get('settings', 'user_config');
-      return { ...DEFAULT_SETTINGS, ...(saved || {}), keepHistory: false };
+      return { ...DEFAULT_SETTINGS, ...(saved || {}), theme: 'light', keepHistory: false };
     } catch {
       return DEFAULT_SETTINGS;
     }
@@ -176,7 +176,7 @@ class StorageService {
 
   public async saveSettings(settings: Partial<UserSettings>): Promise<UserSettings> {
     const current = await this.getSettings();
-    const updated = { ...current, ...settings, keepHistory: false };
+    const updated = { ...current, ...settings, theme: 'light' as const, keepHistory: false };
     const db = await this.getDB();
     await db.put('settings', updated, 'user_config');
     return updated;

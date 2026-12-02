@@ -55,7 +55,7 @@ export interface HistoryItem {
 }
 
 export interface UserSettings {
-  theme: 'dark' | 'light';
+  theme?: 'light';
   defaultImageQuality: number;
   defaultImageFormat: string;
   autoDownloadOnComplete: boolean;

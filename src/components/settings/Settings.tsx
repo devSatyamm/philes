@@ -14,19 +14,17 @@ import {
   Trash2,
   AlertTriangle,
   Info,
-  RefreshCw,
-  Sun,
-  Moon
+  RefreshCw
 } from 'lucide-react';
 import { storageService } from '../../services/storageService';
 import { networkMonitor } from '../../services/networkMonitor';
 import { SecurityTestSuite } from '../../services/securityTests';
 import { UserSettings, EngineModuleStatus, SecurityCheckResult, NetworkLogEntry } from '../../types';
 
-type SettingsTab = 'appearance' | 'offline-storage' | 'privacy-security' | 'preferences' | 'about';
+type SettingsTab = 'offline-storage' | 'privacy-security' | 'preferences' | 'about';
 
 export const Settings: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<SettingsTab>('appearance');
+  const [activeTab, setActiveTab] = useState<SettingsTab>('offline-storage');
   const [settings, setSettings] = useState<UserSettings | null>(null);
   const [modules, setModules] = useState<EngineModuleStatus[]>([]);
   const [storageStats, setStorageStats] = useState<{ usageMB: number; quotaMB: number; percentage: number }>({
@@ -104,7 +102,6 @@ export const Settings: React.FC = () => {
   if (!settings) return null;
 
   const tabs: { id: SettingsTab; label: string }[] = [
-    { id: 'appearance', label: 'Appearance' },
     { id: 'offline-storage', label: 'Offline & Storage' },
     { id: 'privacy-security', label: 'Privacy & Security' },
     { id: 'preferences', label: 'Conversion Preferences' },
@@ -116,16 +113,16 @@ export const Settings: React.FC = () => {
       {/* Title */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-800">
             Settings
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Configure appearance, offline storage, security controls, and conversion defaults.
+          <p className="text-xs text-slate-500 mt-0.5">
+            Configure offline storage, security controls, and conversion defaults.
           </p>
         </div>
 
         {isSaved && (
-          <span className="text-xs text-emerald-500 dark:text-emerald-400 flex items-center gap-1 font-medium animate-in fade-in">
+          <span className="text-xs text-emerald-500 flex items-center gap-1 font-medium animate-in fade-in">
             <Check className="w-3.5 h-3.5" />
             Preferences Saved
           </span>
@@ -133,7 +130,7 @@ export const Settings: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-200 dark:border-white/[0.08] pb-3">
+      <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-200 pb-3">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -141,7 +138,7 @@ export const Settings: React.FC = () => {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               activeTab === tab.id
                 ? 'bg-blue-600 text-white font-semibold shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.04]'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
             {tab.label}
@@ -149,76 +146,24 @@ export const Settings: React.FC = () => {
         ))}
       </div>
 
-      {/* Tab 1: Appearance */}
-      {activeTab === 'appearance' && (
-        <div className="space-y-6 max-w-2xl">
-          <div className="border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#14161f] p-5 space-y-4 shadow-sm dark:shadow-none">
-            <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-200">Theme Mode</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Select your preferred visual style. Deep charcoal is optimized for desktop productivity, and Daylight offers high-contrast clarity.
-            </p>
-
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <button
-                onClick={() => {
-                  updateSetting('theme', 'dark');
-                  localStorage.setItem('philes-theme', 'dark');
-                  document.documentElement.classList.add('dark');
-                }}
-                className={`p-3.5 rounded-xl border text-left flex items-center gap-3 transition-all ${
-                  settings.theme === 'dark'
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10 text-slate-900 dark:text-white ring-1 ring-blue-500'
-                    : 'border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#181b26] text-slate-600 dark:text-slate-400 hover:border-slate-300'
-                }`}
-              >
-                <Moon className="w-5 h-5 text-blue-500 dark:text-blue-400 shrink-0" />
-                <div>
-                  <p className="text-xs font-semibold">Deep Charcoal</p>
-                  <p className="text-[11px] text-slate-500">Dark Linear theme</p>
-                </div>
-              </button>
-
-              <button
-                onClick={() => {
-                  updateSetting('theme', 'light');
-                  localStorage.setItem('philes-theme', 'light');
-                  document.documentElement.classList.remove('dark');
-                }}
-                className={`p-3.5 rounded-xl border text-left flex items-center gap-3 transition-all ${
-                  settings.theme === 'light'
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10 text-slate-900 dark:text-white ring-1 ring-blue-500'
-                    : 'border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#181b26] text-slate-600 dark:text-slate-400 hover:border-slate-300'
-                }`}
-              >
-                <Sun className="w-5 h-5 text-amber-500 shrink-0" />
-                <div>
-                  <p className="text-xs font-semibold">Light Studio</p>
-                  <p className="text-[11px] text-slate-500">Daylight mode</p>
-                </div>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Tab 2: Offline & Storage */}
+      {/* Tab 1: Offline & Storage */}
       {activeTab === 'offline-storage' && (
         <div className="space-y-6 max-w-3xl">
           {/* Storage summary */}
-          <div className="border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#14161f] p-5 space-y-3 shadow-sm dark:shadow-none">
+          <div className="border border-slate-200 rounded-2xl bg-white p-5 space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <HardDrive className="w-4 h-4 text-blue-500 dark:text-blue-400" />
-                <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <HardDrive className="w-4 h-4 text-blue-500" />
+                <span className="text-sm font-semibold text-slate-800">
                   Browser Storage Quota
                 </span>
               </div>
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+              <span className="text-xs text-slate-500 font-mono">
                 {storageStats.usageMB} MB / {storageStats.quotaMB.toLocaleString()} MB
               </span>
             </div>
 
-            <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
               <div
                 className="h-full bg-blue-500 rounded-full"
                 style={{ width: `${Math.max(1, storageStats.percentage)}%` }}
@@ -230,22 +175,22 @@ export const Settings: React.FC = () => {
           </div>
 
           {/* Engine modules */}
-          <div className="border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#14161f] divide-y divide-slate-100 dark:divide-white/[0.06] overflow-hidden shadow-sm dark:shadow-none">
-            <div className="px-5 py-3 border-b border-slate-100 dark:border-white/[0.06]">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <div className="border border-slate-200 rounded-2xl bg-white divide-y divide-slate-100 overflow-hidden shadow-sm">
+            <div className="px-5 py-3 border-b border-slate-100">
+              <span className="text-xs font-semibold text-slate-700">
                 Precached Conversion Engines
               </span>
             </div>
             {modules.map((mod) => (
-              <div key={mod.id} className="p-3.5 flex items-center justify-between text-xs hover:bg-slate-50 dark:hover:bg-white/[0.02]">
+              <div key={mod.id} className="p-3.5 flex items-center justify-between text-xs hover:bg-slate-50">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-slate-800 dark:text-slate-200">{mod.name}</span>
+                    <span className="font-semibold text-slate-800">{mod.name}</span>
                     <span className="text-[10px] text-slate-400 font-mono">v{mod.version}</span>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{mod.description}</p>
+                  <p className="text-[11px] text-slate-500 mt-0.5">{mod.description}</p>
                 </div>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20 shrink-0">
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-emerald-50 text-emerald-600 border border-emerald-200 shrink-0">
                   Offline Ready
                 </span>
               </div>
@@ -258,34 +203,34 @@ export const Settings: React.FC = () => {
       {activeTab === 'privacy-security' && (
         <div className="space-y-6 max-w-3xl">
           {/* Zero upload banner */}
-          <div className="p-4 rounded-2xl border border-emerald-300/60 dark:border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-500/[0.04] flex items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl border border-emerald-300/60 bg-emerald-50/50 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Lock className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <Lock className="w-5 h-5 text-emerald-600 shrink-0" />
               <div>
-                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <p className="text-xs font-semibold text-slate-800">
                   Zero-Upload Architecture Active
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-slate-500">
                   0 Outbound bytes sent. All conversions occur exclusively in browser memory.
                 </p>
               </div>
             </div>
             <button
               onClick={handleReadSecurityDoc}
-              className="px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 text-xs font-medium border border-slate-200 dark:border-white/[0.08] shrink-0 shadow-sm"
+              className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200 shrink-0 shadow-sm"
             >
               Read SECURITY.md
             </button>
           </div>
 
           {/* Automated Attack-Defense Test Suite */}
-          <div className="border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#14161f] p-5 space-y-4 shadow-sm dark:shadow-none">
+          <div className="border border-slate-200 rounded-2xl bg-white p-5 space-y-4 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <h2 className="text-sm font-semibold text-slate-800">
                   Automated Security Verification
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 mt-0.5">
                   Executes real in-memory attack vectors (SVG XSS, ZIP Slip, ZIP Bomb) to verify defenses.
                 </p>
               </div>
@@ -300,21 +245,21 @@ export const Settings: React.FC = () => {
             </div>
 
             {testResults.length > 0 && (
-              <div className="divide-y divide-slate-100 dark:divide-white/[0.04] pt-2 border-t border-slate-100 dark:border-white/[0.06]">
+              <div className="divide-y divide-slate-100 pt-2 border-t border-slate-100">
                 {testResults.map((t) => (
                   <div key={t.id} className="py-2.5 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
                       {t.status === 'passed' ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                       ) : (
-                        <XCircle className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400 shrink-0" />
+                        <XCircle className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                       )}
                       <div>
-                        <span className="font-medium text-slate-800 dark:text-slate-200">{t.name}</span>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">{t.details}</p>
+                        <span className="font-medium text-slate-800">{t.name}</span>
+                        <p className="text-[11px] text-slate-500">{t.details}</p>
                       </div>
                     </div>
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold uppercase px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/10">
+                    <span className="text-[10px] text-emerald-600 font-mono font-semibold uppercase px-2 py-0.5 rounded bg-emerald-50">
                       Passed
                     </span>
                   </div>
@@ -324,11 +269,11 @@ export const Settings: React.FC = () => {
           </div>
 
           {/* Live Network Audit Log */}
-          <div className="border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#14161f] p-5 space-y-3 shadow-sm dark:shadow-none">
+          <div className="border border-slate-200 rounded-2xl bg-white p-5 space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Network className="w-4 h-4 text-blue-500 dark:text-blue-400" />
-                <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <Network className="w-4 h-4 text-blue-500" />
+                <span className="text-sm font-semibold text-slate-800">
                   Network Activity Audit Log
                 </span>
               </div>
@@ -337,32 +282,32 @@ export const Settings: React.FC = () => {
               </span>
             </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-white/[0.04] max-h-48 overflow-auto font-mono text-[11px]">
+            <div className="divide-y divide-slate-100 max-h-48 overflow-auto font-mono text-[11px]">
               {networkLogs.map((log) => (
-                <div key={log.id} className="py-2 flex items-center justify-between text-slate-600 dark:text-slate-400">
+                <div key={log.id} className="py-2 flex items-center justify-between text-slate-600">
                   <div className="flex items-center gap-2">
-                    <span className="text-blue-600 dark:text-blue-400 font-semibold">{log.method}</span>
-                    <span className="truncate max-w-sm text-slate-800 dark:text-slate-300">{log.url}</span>
+                    <span className="text-blue-600 font-semibold">{log.method}</span>
+                    <span className="truncate max-w-sm text-slate-800">{log.url}</span>
                   </div>
-                  <span className="text-[10px] text-slate-400 dark:text-slate-500">{log.reason}</span>
+                  <span className="text-[10px] text-slate-400">{log.reason}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Purge Local Data */}
-          <div className="border border-rose-300 dark:border-rose-500/20 rounded-2xl bg-rose-50/60 dark:bg-rose-500/[0.03] p-5 flex items-center justify-between gap-4">
+          <div className="border border-rose-300 rounded-2xl bg-rose-50/60 p-5 flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold text-rose-700 dark:text-rose-300">
+              <p className="text-xs font-semibold text-rose-700">
                 Purge All Local Records
               </p>
-              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+              <p className="text-[11px] text-slate-600 mt-0.5">
                 Permanently delete all conversion logs, settings, and IndexedDB stores on this device.
               </p>
             </div>
             <button
               onClick={() => setShowPurgeConfirm(true)}
-              className="px-3.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-600/20 dark:hover:bg-rose-600/30 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-500/30 text-xs font-medium shrink-0 transition-colors shadow-sm dark:shadow-none"
+              className="px-3.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-300 text-xs font-medium shrink-0 transition-colors shadow-sm"
             >
               Purge Local Data
             </button>
@@ -373,18 +318,18 @@ export const Settings: React.FC = () => {
       {/* Tab 4: Conversion Preferences */}
       {activeTab === 'preferences' && (
         <div className="space-y-6 max-w-2xl">
-          <div className="border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#14161f] p-5 space-y-4 shadow-sm dark:shadow-none">
-            <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <div className="border border-slate-200 rounded-2xl bg-white p-5 space-y-4 shadow-sm">
+            <h2 className="text-sm font-semibold text-slate-800">
               Default Format &amp; Compression
             </h2>
 
             <div className="space-y-3 pt-1">
               <div className="space-y-1.5">
-                <label className="text-xs text-slate-700 dark:text-slate-300 font-medium">Default Output Image Format</label>
+                <label className="text-xs text-slate-700 font-medium">Default Output Image Format</label>
                 <select
                   value={settings.defaultImageFormat}
                   onChange={(e) => updateSetting('defaultImageFormat', e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#181b26] border border-slate-200 dark:border-white/[0.08] rounded-lg px-3 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none"
                 >
                   <option value="webp">WebP (High efficiency, recommended)</option>
                   <option value="png">PNG (Lossless standard)</option>
@@ -393,9 +338,9 @@ export const Settings: React.FC = () => {
               </div>
 
               <div className="space-y-1.5 pt-2">
-                <div className="flex justify-between text-xs text-slate-700 dark:text-slate-300">
+                <div className="flex justify-between text-xs text-slate-700">
                   <span className="font-medium">Default Image Quality</span>
-                  <span className="font-mono text-blue-600 dark:text-blue-400 font-semibold">{Math.round(settings.defaultImageQuality * 100)}%</span>
+                  <span className="font-mono text-blue-600 font-semibold">{Math.round(settings.defaultImageQuality * 100)}%</span>
                 </div>
                 <input
                   type="range"
@@ -408,25 +353,25 @@ export const Settings: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-3 border-t border-slate-100 dark:border-white/[0.06] space-y-2">
+              <div className="pt-3 border-t border-slate-100 space-y-2">
                 <label className="flex items-center gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={settings.autoDownloadOnComplete}
                     onChange={(e) => updateSetting('autoDownloadOnComplete', e.target.checked)}
-                    className="w-3.5 h-3.5 rounded bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-white/[0.1] text-blue-600 focus:ring-0"
+                    className="w-3.5 h-3.5 rounded bg-slate-100 border-slate-300 text-blue-600 focus:ring-0"
                   />
-                  <span className="text-xs text-slate-700 dark:text-slate-300">
+                  <span className="text-xs text-slate-700">
                     Automatically trigger download when conversion finishes
                   </span>
                 </label>
 
                 {/* Zero-Trace Privacy Architecture */}
-                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300 flex items-start gap-2.5">
+                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-700 flex items-start gap-2.5">
                   <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold block">Strict Zero-Trace Architecture Active</span>
-                    <span className="text-[11px] text-slate-600 dark:text-slate-400 block mt-0.5">
+                    <span className="text-[11px] text-slate-600 block mt-0.5">
                       No conversion history, filenames, or document records are ever written to browser disk or IndexedDB. All files are converted in volatile memory and destroyed immediately upon task completion.
                     </span>
                   </div>
@@ -441,30 +386,30 @@ export const Settings: React.FC = () => {
       {activeTab === 'about' && (
         <div className="space-y-6 max-w-2xl">
           {/* Developer Profile Card */}
-          <div className="border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#14161f] p-6 space-y-5 shadow-sm dark:shadow-none">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
+          <div className="border border-slate-200 rounded-2xl bg-white p-6 space-y-5 shadow-sm">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 flex items-center justify-center text-white font-black text-base shadow-lg shadow-blue-500/20">
                   SM
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    <h3 className="text-base font-bold text-slate-900">
                       Satyam Mishra
                     </h3>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-200">
                       Creator &amp; Architect
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Full-Stack Engineer &amp; Offline Systems Specialist
                   </p>
                 </div>
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Philes was architected and built by <strong className="text-slate-900 dark:text-white font-semibold">Satyam Mishra</strong> to solve a fundamental modern problem: users shouldn't have to upload sensitive PDFs, personal spreadsheets, presentations, and documents to cloud servers just to convert or format them. Every tool in this suite runs locally inside browser memory.
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Philes was architected and built by <strong className="text-slate-900 font-semibold">Satyam Mishra</strong> to solve a fundamental modern problem: users shouldn't have to upload sensitive PDFs, personal spreadsheets, presentations, and documents to cloud servers just to convert or format them. Every tool in this suite runs locally inside browser memory.
             </p>
 
             {/* Social Links Grid */}
@@ -474,7 +419,7 @@ export const Settings: React.FC = () => {
                 href="https://github.com/devsatyamm"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-white/[0.06] bg-slate-50/70 hover:bg-slate-100 dark:bg-white/[0.03] dark:hover:bg-white/[0.08] text-slate-800 dark:text-slate-200 transition-all group"
+                className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 text-slate-800 transition-all group"
               >
                 <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -482,7 +427,7 @@ export const Settings: React.FC = () => {
                   </svg>
                 </div>
                 <div className="overflow-hidden">
-                  <span className="block text-[11px] font-semibold text-slate-900 dark:text-white truncate">
+                  <span className="block text-[11px] font-semibold text-slate-900 truncate">
                     GitHub
                   </span>
                   <span className="block text-[10px] text-slate-500 truncate group-hover:text-blue-500 transition-colors">
@@ -496,7 +441,7 @@ export const Settings: React.FC = () => {
                 href="https://linkedin.com/in/satyamofficial"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-white/[0.06] bg-slate-50/70 hover:bg-slate-100 dark:bg-white/[0.03] dark:hover:bg-white/[0.08] text-slate-800 dark:text-slate-200 transition-all group"
+                className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 text-slate-800 transition-all group"
               >
                 <div className="w-8 h-8 rounded-lg bg-[#0a66c2] text-white flex items-center justify-center shrink-0">
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -504,7 +449,7 @@ export const Settings: React.FC = () => {
                   </svg>
                 </div>
                 <div className="overflow-hidden">
-                  <span className="block text-[11px] font-semibold text-slate-900 dark:text-white truncate">
+                  <span className="block text-[11px] font-semibold text-slate-900 truncate">
                     LinkedIn
                   </span>
                   <span className="block text-[10px] text-slate-500 truncate group-hover:text-blue-500 transition-colors">
@@ -518,7 +463,7 @@ export const Settings: React.FC = () => {
                 href="https://instagram.com/developersatyam"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-white/[0.06] bg-slate-50/70 hover:bg-slate-100 dark:bg-white/[0.03] dark:hover:bg-white/[0.08] text-slate-800 dark:text-slate-200 transition-all group"
+                className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 text-slate-800 transition-all group"
               >
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shrink-0">
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -526,7 +471,7 @@ export const Settings: React.FC = () => {
                   </svg>
                 </div>
                 <div className="overflow-hidden">
-                  <span className="block text-[11px] font-semibold text-slate-900 dark:text-white truncate">
+                  <span className="block text-[11px] font-semibold text-slate-900 truncate">
                     Instagram
                   </span>
                   <span className="block text-[10px] text-slate-500 truncate group-hover:text-rose-500 transition-colors">
@@ -538,37 +483,37 @@ export const Settings: React.FC = () => {
           </div>
 
           {/* Application Details Card */}
-          <div className="border border-slate-200 dark:border-white/[0.08] rounded-2xl bg-white dark:bg-[#14161f] p-5 space-y-3 shadow-sm dark:shadow-none">
-            <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-200">
+          <div className="border border-slate-200 rounded-2xl bg-white p-5 space-y-3 shadow-sm">
+            <h4 className="text-sm font-semibold text-slate-900">
               Technical Specifications &amp; Architecture
             </h4>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs pt-1">
-              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
                 <span className="block text-[10px] text-slate-400">Total Tools</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">187 Converters</span>
+                <span className="font-semibold text-slate-800">187 Converters</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
                 <span className="block text-[10px] text-slate-400">Architecture</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">Offline-First PWA</span>
+                <span className="font-semibold text-slate-800">Offline-First PWA</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
                 <span className="block text-[10px] text-slate-400">Execution</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">100% Client-Side</span>
+                <span className="font-semibold text-slate-800">100% Client-Side</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
                 <span className="block text-[10px] text-slate-400">Core Stack</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">React 19 + Vite</span>
+                <span className="font-semibold text-slate-800">React 19 + Vite</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
                 <span className="block text-[10px] text-slate-400">Storage</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">IndexedDB (idb)</span>
+                <span className="font-semibold text-slate-800">IndexedDB (idb)</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
                 <span className="block text-[10px] text-slate-400">Security</span>
-                <span className="font-semibold text-emerald-600 dark:text-emerald-400">Zero Server Uploads</span>
+                <span className="font-semibold text-emerald-600">Zero Server Uploads</span>
               </div>
             </div>
-            <div className="pt-3 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-[11px] text-slate-500">
+            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
               <span>Version: 1.2.0 (FreeConvert Parity Release)</span>
               <span>Open Source MIT</span>
             </div>
@@ -578,20 +523,20 @@ export const Settings: React.FC = () => {
 
       {/* SECURITY.md modal */}
       {viewSecurityDoc && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#14161f] border border-slate-200 dark:border-white/[0.1] rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="px-5 py-3 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between bg-slate-50 dark:bg-[#181b26]">
-              <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="px-5 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+              <span className="text-xs font-semibold text-slate-800">
                 SECURITY.md Policy
               </span>
               <button
                 onClick={() => setViewSecurityDoc(false)}
-                className="text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                className="text-xs text-slate-500 hover:text-slate-900"
               >
                 Close
               </button>
             </div>
-            <div className="p-5 overflow-auto text-xs font-mono text-slate-800 dark:text-slate-300 whitespace-pre-wrap leading-relaxed selectable-text">
+            <div className="p-5 overflow-auto text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed selectable-text">
               {securityDocText}
             </div>
           </div>
@@ -600,19 +545,19 @@ export const Settings: React.FC = () => {
 
       {/* Purge Confirm modal */}
       {showPurgeConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#14161f] border border-slate-200 dark:border-white/[0.1] rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl">
-            <div className="flex items-center gap-2.5 text-rose-600 dark:text-rose-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl">
+            <div className="flex items-center gap-2.5 text-rose-600">
               <AlertTriangle className="w-5 h-5" />
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Purge All Local Records?</h3>
+              <h3 className="text-sm font-semibold text-slate-900">Purge All Local Records?</h3>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               This will permanently delete conversion logs and settings stored in browser IndexedDB.
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 onClick={() => setShowPurgeConfirm(false)}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-300 text-xs transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs transition-colors"
               >
                 Cancel
               </button>

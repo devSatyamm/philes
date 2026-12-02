@@ -62,24 +62,24 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onFilesSelecte
   return (
     <div className="space-y-8 max-w-7xl mx-auto pb-12">
       {/* Privacy Banner Alert */}
-      <div className="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-r from-emerald-950/30 via-[#0c0e14] to-cyan-950/20 p-5 shadow-lg">
+      <div className="relative overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-cyan-50 p-5 shadow-sm">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-emerald-600" />
             </div>
             <div>
-              <h3 className="font-semibold text-slate-100 flex items-center gap-2">
+              <h3 className="font-semibold text-slate-900 flex items-center gap-2">
                 Your files never leave your device. All conversions happen locally.
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Zero cloud backend. Tested in Airplane Mode with disconnected Wi-Fi. Safe for classified, medical, and financial data.
               </p>
             </div>
           </div>
           <button
             onClick={() => onNavigate('security')}
-            className="px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-medium transition-colors shrink-0 flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200/80 border border-emerald-200 text-emerald-800 text-xs font-medium transition-colors shrink-0 flex items-center gap-1.5"
           >
             <span>Audit Network Traffic</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -97,8 +97,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onFilesSelecte
         onDrop={handleDrop}
         className={`relative rounded-3xl border-2 border-dashed transition-all p-10 text-center flex flex-col items-center justify-center cursor-pointer ${
           isDragging
-            ? 'border-blue-500 bg-blue-500/10 scale-[1.008]'
-            : 'border-white/[0.12] bg-[#12141c]/60 hover:border-blue-500/50 hover:bg-[#161924]/80'
+            ? 'border-blue-500 bg-blue-50 scale-[1.008]'
+            : 'border-slate-300 bg-white/80 hover:border-blue-400 hover:bg-white'
         }`}
       >
         <input
@@ -109,17 +109,17 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onFilesSelecte
           className="hidden"
         />
         <label htmlFor="dashboard-file-input" className="cursor-pointer flex flex-col items-center">
-          <div className="w-16 h-16 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center mb-4 shadow-lg shadow-blue-500/10 group-hover:scale-105 transition-transform">
-            <UploadCloud className="w-8 h-8 text-blue-400" />
+          <div className="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform">
+            <UploadCloud className="w-8 h-8 text-blue-600" />
           </div>
-          <h2 className="text-xl font-bold text-slate-100 mb-1">
+          <h2 className="text-xl font-bold text-slate-900 mb-1">
             Drop your documents or files here
           </h2>
-          <p className="text-sm text-slate-400 max-w-md mb-4">
+          <p className="text-sm text-slate-500 max-w-md mb-4">
             Supports PDF, DOCX, Images, Excel XLSX, CSV, JSON, Markdown, ZIP archives, and Audio. Automatic magic-byte format detection.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm shadow-md transition-all active:scale-95">
+            <span className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm shadow-sm transition-all active:scale-95">
               Browse Local Files
             </span>
             <button
@@ -128,7 +128,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onFilesSelecte
                 e.stopPropagation();
                 onNavigate('pdf-tools');
               }}
-              className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-slate-300 font-medium text-sm border border-white/[0.08] transition-all"
+              className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm border border-slate-200 transition-all"
             >
               Open PDF Toolkit
             </button>
@@ -140,17 +140,17 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onFilesSelecte
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-              <Zap className="w-5 h-5 text-amber-400" />
+            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <Zap className="w-5 h-5 text-amber-500" />
               Offline Readiness Dashboard
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               Engines, binaries, and workers cached locally in browser storage
             </p>
           </div>
           <button
             onClick={loadData}
-            className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-slate-400 hover:text-slate-200 transition-colors"
+            className="p-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 transition-colors"
             title="Refresh engine status"
           >
             <RefreshCw className="w-4 h-4" />
@@ -160,99 +160,99 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onFilesSelecte
         {/* Readiness Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Card 1: Engine Status */}
-          <div className="p-5 rounded-2xl bg-[#12141c] border border-white/[0.08] shadow-sm">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Installed Engines</span>
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                <Cpu className="w-4 h-4 text-emerald-400" />
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Installed Engines</span>
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center">
+                <Cpu className="w-4 h-4 text-emerald-600" />
               </div>
             </div>
-            <div className="text-2xl font-bold text-slate-100 mb-1">
+            <div className="text-2xl font-bold text-slate-900 mb-1">
               {installedEnginesCount} / {totalEnginesCount}
             </div>
-            <p className="text-xs text-emerald-400 flex items-center gap-1 font-medium">
+            <p className="text-xs text-emerald-600 flex items-center gap-1 font-medium">
               <CheckCircle2 className="w-3.5 h-3.5" />
               All Core Engines 100% Offline Ready
             </p>
           </div>
 
           {/* Card 2: Offline Persistence & Storage */}
-          <div className="p-5 rounded-2xl bg-[#12141c] border border-white/[0.08] shadow-sm">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Local Storage Used</span>
-              <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
-                <HardDrive className="w-4 h-4 text-blue-400" />
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Local Storage Used</span>
+              <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+                <HardDrive className="w-4 h-4 text-blue-600" />
               </div>
             </div>
-            <div className="text-2xl font-bold text-slate-100 mb-1">
+            <div className="text-2xl font-bold text-slate-900 mb-1">
               {storageEstimate.usageMB} MB
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               Safe quota: {storageEstimate.quotaMB.toLocaleString()} MB total browser heap
             </p>
           </div>
 
           {/* Card 3: Privacy & Zero Upload */}
-          <div className="p-5 rounded-2xl bg-[#12141c] border border-white/[0.08] shadow-sm">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">External Leakage</span>
-              <div className="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
-                <ShieldCheck className="w-4 h-4 text-cyan-400" />
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">External Leakage</span>
+              <div className="w-8 h-8 rounded-lg bg-cyan-50 flex items-center justify-center">
+                <ShieldCheck className="w-4 h-4 text-cyan-600" />
               </div>
             </div>
-            <div className="text-2xl font-bold text-emerald-400 mb-1">
+            <div className="text-2xl font-bold text-emerald-600 mb-1">
               0 Bytes Sent
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               100% zero-upload sandbox strictly enforced
             </p>
           </div>
         </div>
 
         {/* Modules Table List */}
-        <div className="rounded-2xl border border-white/[0.08] bg-[#12141c] overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-white/[0.06] flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+          <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Engine Modules Registry
             </span>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-slate-400">
               Verified for zero-network execution
             </span>
           </div>
-          <div className="divide-y divide-white/[0.04]">
+          <div className="divide-y divide-slate-100">
             {modules.map((mod) => (
-              <div key={mod.id} className="p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
+              <div key={mod.id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
                 <div className="flex items-center gap-3">
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                    mod.isInstalled ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-slate-800 text-slate-500'
+                    mod.isInstalled ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : 'bg-slate-100 text-slate-400'
                   }`}>
                     {mod.isInstalled ? <CheckCircle2 className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-slate-200">{mod.name}</span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-white/[0.06] text-slate-400">
+                      <span className="text-sm font-medium text-slate-800">{mod.name}</span>
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">
                         {mod.category}
                       </span>
                       {mod.isWasm && (
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">
                           WASM
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-400 mt-0.5">{mod.description}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{mod.description}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4 text-right">
                   <div className="hidden sm:block">
-                    <span className="text-xs font-medium text-slate-300">{mod.sizeStr}</span>
-                    <p className="text-[10px] text-slate-500">v{mod.version}</p>
+                    <span className="text-xs font-medium text-slate-700">{mod.sizeStr}</span>
+                    <p className="text-[10px] text-slate-400">v{mod.version}</p>
                   </div>
                   <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
                     mod.isInstalled
-                      ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                      : 'bg-slate-800 text-slate-400'
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      : 'bg-slate-100 text-slate-500'
                   }`}>
                     {mod.isInstalled ? 'Offline Ready' : 'On-Demand'}
                   </span>

@@ -204,21 +204,21 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
   };
 
   return (
-    <div className="space-y-6 rounded-2xl bg-white dark:bg-[#14161f] border border-blue-200/90 dark:border-white/[0.08] p-5 sm:p-6 shadow-md transition-all">
+    <div className="space-y-6 rounded-2xl bg-white border border-blue-200/90 p-5 sm:p-6 shadow-md transition-all">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-blue-100 dark:border-white/[0.06]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-blue-100">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center text-white shadow-sm font-bold text-xs">
             PDF
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
               Image to PDF Organizer
-              <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-600/20 text-blue-700 dark:text-blue-400 font-semibold">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-semibold">
                 {items.length} {items.length === 1 ? 'Page' : 'Pages'}
               </span>
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               Reorder pages, rotate individual photos, configure margins and orientation.
             </p>
           </div>
@@ -235,7 +235,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
           />
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-white/[0.06] hover:bg-blue-100 dark:hover:bg-white/[0.1] text-blue-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 border border-blue-200 dark:border-white/[0.06] transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold flex items-center gap-1.5 border border-blue-200 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Images</span>
@@ -244,7 +244,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.05] transition-colors"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
               title="Close Organizer"
             >
               <X className="w-4 h-4" />
@@ -254,10 +254,10 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
       </div>
 
       {/* Toolbar / Options (Orientation, Page Size, Margins, Single/Separate Toggle) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-[#f5f9fe] dark:bg-[#181b26] p-3.5 rounded-xl border border-blue-100 dark:border-white/[0.06]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-[#f5f9fe] p-3.5 rounded-xl border border-blue-100">
         {/* Merge Toggle */}
         <div className="flex flex-col justify-between">
-          <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+          <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
             Output Format
           </label>
           <div className="flex items-center gap-2">
@@ -266,7 +266,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
               className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-all ${
                 mergeIntoSingle
                   ? 'bg-blue-600 text-white shadow-xs'
-                  : 'bg-white dark:bg-[#14161f] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]'
+                  : 'bg-white text-slate-600 border border-slate-200'
               }`}
             >
               1 Merged PDF
@@ -276,7 +276,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
               className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-all ${
                 !mergeIntoSingle
                   ? 'bg-blue-600 text-white shadow-xs'
-                  : 'bg-white dark:bg-[#14161f] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]'
+                  : 'bg-white text-slate-600 border border-slate-200'
               }`}
             >
               Separate PDFs
@@ -286,7 +286,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
 
         {/* Orientation */}
         <div className="flex flex-col justify-between">
-          <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+          <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
             Orientation
           </label>
           <div className="flex items-center gap-1.5">
@@ -301,7 +301,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
                 className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   orientation === o.id
                     ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-white dark:bg-[#14161f] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]'
+                    : 'bg-white text-slate-600 border border-slate-200'
                 }`}
               >
                 {o.label}
@@ -312,13 +312,13 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
 
         {/* Page Size */}
         <div className="flex flex-col justify-between">
-          <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+          <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
             Page Size
           </label>
           <select
             value={pageSize}
             onChange={(e) => setPageSize(e.target.value as any)}
-            className="w-full bg-white dark:bg-[#14161f] border border-slate-200 dark:border-white/[0.08] rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 font-semibold focus:outline-none"
+            className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 font-semibold focus:outline-none"
           >
             <option value="a4">A4 (297 × 210 mm)</option>
             <option value="letter">US Letter (8.5 × 11 in)</option>
@@ -328,7 +328,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
 
         {/* Margins */}
         <div className="flex flex-col justify-between">
-          <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+          <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
             Margins
           </label>
           <div className="flex items-center gap-1.5">
@@ -343,7 +343,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
                 className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   margin === m.id
                     ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-white dark:bg-[#14161f] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]'
+                    : 'bg-white text-slate-600 border border-slate-200'
                 }`}
               >
                 {m.label}
@@ -366,7 +366,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
               draggable
               onDragStart={() => handleDragStart(idx)}
               onDragOver={(e) => handleDragOver(e, idx)}
-              className="group relative bg-[#f8fbfe] dark:bg-[#181b26] border border-blue-200/90 dark:border-white/[0.08] hover:border-blue-400 dark:hover:border-blue-500 rounded-xl p-2.5 flex flex-col justify-between shadow-xs hover:shadow-md transition-all cursor-move select-none"
+              className="group relative bg-[#f8fbfe] border border-blue-200/90 hover:border-blue-400 rounded-xl p-2.5 flex flex-col justify-between shadow-xs hover:shadow-md transition-all cursor-move select-none"
             >
               {/* Top Controls: Page Badge & Delete */}
               <div className="flex items-center justify-between mb-2">
@@ -377,7 +377,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => rotateItem(idx)}
-                    className="p-1 rounded bg-white dark:bg-white/[0.08] hover:bg-blue-50 text-slate-600 hover:text-blue-600 dark:text-slate-300 transition-colors shadow-xs"
+                    className="p-1 rounded bg-white hover:bg-blue-50 text-slate-600 hover:text-blue-600 transition-colors shadow-xs"
                     title="Rotate 90° clockwise"
                   >
                     <RotateCw className="w-3 h-3" />
@@ -385,7 +385,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
 
                   <button
                     onClick={() => removeItem(idx)}
-                    className="p-1 rounded bg-white dark:bg-white/[0.08] hover:bg-rose-50 text-slate-400 hover:text-rose-600 dark:text-slate-400 transition-colors shadow-xs"
+                    className="p-1 rounded bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition-colors shadow-xs"
                     title="Remove image"
                   >
                     <Trash2 className="w-3 h-3" />
@@ -394,7 +394,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
               </div>
 
               {/* Visual Preview Box */}
-              <div className="w-full h-36 rounded-lg bg-slate-100 dark:bg-black/30 flex items-center justify-center overflow-hidden border border-slate-200/60 dark:border-white/[0.04] p-1.5 relative">
+              <div className="w-full h-36 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden border border-slate-200/60 p-1.5 relative">
                 <img
                   src={item.previewUrl}
                   alt={item.name}
@@ -412,8 +412,8 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
               </div>
 
               {/* File Info & Shift Arrows */}
-              <div className="mt-2 pt-1.5 border-t border-slate-200/60 dark:border-white/[0.04] flex items-center justify-between text-[11px]">
-                <span className="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[90px]" title={item.name}>
+              <div className="mt-2 pt-1.5 border-t border-slate-200/60 flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-slate-800 truncate max-w-[90px]" title={item.name}>
                   {item.name}
                 </span>
 
@@ -421,7 +421,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
                   <button
                     disabled={idx === 0}
                     onClick={() => moveItem(idx, -1)}
-                    className="p-1 rounded bg-white dark:bg-white/[0.06] disabled:opacity-30 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition-colors"
+                    className="p-1 rounded bg-white disabled:opacity-30 text-slate-600 hover:text-blue-600 transition-colors"
                     title="Move left"
                   >
                     <ArrowLeft className="w-2.5 h-2.5" />
@@ -429,7 +429,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
                   <button
                     disabled={idx === items.length - 1}
                     onClick={() => moveItem(idx, 1)}
-                    className="p-1 rounded bg-white dark:bg-white/[0.06] disabled:opacity-30 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition-colors"
+                    className="p-1 rounded bg-white disabled:opacity-30 text-slate-600 hover:text-blue-600 transition-colors"
                     title="Move right"
                   >
                     <ArrowRight className="w-2.5 h-2.5" />
@@ -442,9 +442,9 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
           {/* Quick Add More Button Card */}
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-blue-300 dark:border-white/[0.1] hover:border-blue-500 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer bg-blue-50/40 dark:bg-[#181b26]/40 hover:bg-blue-50 text-blue-600 dark:text-blue-400 transition-colors min-h-[180px]"
+            className="border-2 border-dashed border-blue-300 hover:border-blue-500 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer bg-blue-50/40 hover:bg-blue-50 text-blue-600 transition-colors min-h-[180px]"
           >
-            <div className="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-500/10 flex items-center justify-center mb-1.5">
+            <div className="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center mb-1.5">
               <Plus className="w-5 h-5" />
             </div>
             <span className="text-xs font-bold">Add Images</span>
@@ -455,12 +455,12 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
 
       {/* Progress Message */}
       {isConverting && (
-        <div className="p-4 rounded-xl bg-blue-50 dark:bg-blue-600/10 border border-blue-200 dark:border-blue-500/20 space-y-2">
-          <div className="flex items-center justify-between text-xs text-blue-700 dark:text-blue-400 font-semibold">
+        <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
+          <div className="flex items-center justify-between text-xs text-blue-700 font-semibold">
             <span>{progressMsg}</span>
             <span>{progress}%</span>
           </div>
-          <div className="w-full h-2 rounded-full bg-blue-200 dark:bg-slate-800 overflow-hidden">
+          <div className="w-full h-2 rounded-full bg-blue-200 overflow-hidden">
             <div
               className="h-full bg-blue-600 rounded-full transition-all duration-200"
               style={{ width: `${progress}%` }}
@@ -471,8 +471,8 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
 
       {/* Action / Result Bar */}
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="text-xs text-slate-600 dark:text-slate-400">
-          Total: <span className="font-bold text-slate-800 dark:text-slate-200">{items.length} Images</span> •{' '}
+        <div className="text-xs text-slate-600">
+          Total: <span className="font-bold text-slate-800">{items.length} Images</span> •{' '}
           <span className="font-mono">{(items.reduce((acc, i) => acc + i.size, 0) / (1024 * 1024)).toFixed(2)} MB</span>
         </div>
 
@@ -481,7 +481,7 @@ export const ImagesToPdfStudio: React.FC<ImagesToPdfStudioProps> = ({
             <>
               <button
                 onClick={() => setPreviewOpen(true)}
-                className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.08] hover:bg-slate-200 dark:hover:bg-white/[0.12] text-slate-800 dark:text-slate-200 font-semibold text-xs flex items-center gap-1.5 shadow-xs transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs flex items-center gap-1.5 shadow-xs transition-colors"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>Preview PDF</span>

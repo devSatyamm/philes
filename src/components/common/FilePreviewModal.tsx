@@ -79,23 +79,23 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl max-h-[90vh] bg-white dark:bg-[#14161f] border border-slate-200 dark:border-white/[0.1] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-4xl max-h-[90vh] bg-white border border-slate-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between bg-slate-50 dark:bg-[#181b26]">
+        <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
               <FileText className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
                 {fileName}
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20 flex items-center gap-1">
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center gap-1">
                   <Shield className="w-2.5 h-2.5" />
                   Sandboxed Preview
                 </span>
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">{(blob.size / 1024).toFixed(1)} KB • {blob.type || ext.toUpperCase()}</p>
+              <p className="text-[11px] text-slate-500">{(blob.size / 1024).toFixed(1)} KB • {blob.type || ext.toUpperCase()}</p>
             </div>
           </div>
 
@@ -109,7 +109,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-white/[0.05] transition-colors"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200/50 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -117,9 +117,9 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-auto p-4 flex items-center justify-center min-h-[350px] bg-slate-100 dark:bg-[#090a0f]">
+        <div className="flex-1 overflow-auto p-4 flex items-center justify-center min-h-[350px] bg-slate-100">
           {isLoading ? (
-            <div className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
+            <div className="text-sm text-slate-500 flex items-center gap-2">
               <span className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
               Rendering preview...
             </div>
@@ -128,37 +128,37 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
               <img
                 src={previewUrl}
                 alt={fileName}
-                className="max-h-[70vh] max-w-full object-contain rounded-lg shadow-md border border-slate-200 dark:border-white/[0.06]"
+                className="max-h-[70vh] max-w-full object-contain rounded-lg shadow-md border border-slate-200"
               />
             </div>
           ) : isPdf && previewUrl ? (
             <iframe
               src={previewUrl}
               title={fileName}
-              className="w-full h-[70vh] rounded-lg border border-slate-200 dark:border-white/[0.06] bg-white"
+              className="w-full h-[70vh] rounded-lg border border-slate-200 bg-white"
             />
           ) : isAudio && previewUrl ? (
             <div className="p-8 text-center space-y-4">
-              <p className="text-sm text-slate-800 dark:text-slate-300 font-medium">Audio Output Preview</p>
+              <p className="text-sm text-slate-800 font-medium">Audio Output Preview</p>
               <audio controls src={previewUrl} className="w-full max-w-md mx-auto" />
             </div>
           ) : spreadsheetData ? (
-            <div className="w-full h-full max-h-[70vh] overflow-auto rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#14161f]">
+            <div className="w-full h-full max-h-[70vh] overflow-auto rounded-lg border border-slate-200 bg-white">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-slate-50 dark:bg-[#181b26] sticky top-0 border-b border-slate-200 dark:border-white/[0.08]">
+                <thead className="bg-slate-50 sticky top-0 border-b border-slate-200">
                   <tr>
                     {spreadsheetData.columns.map((col, i) => (
-                      <th key={i} className="p-2.5 font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap border-r border-slate-100 dark:border-white/[0.04]">
+                      <th key={i} className="p-2.5 font-semibold text-slate-700 whitespace-nowrap border-r border-slate-100">
                         {col}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.04] text-slate-700 dark:text-slate-300 font-mono">
+                <tbody className="divide-y divide-slate-100 text-slate-700 font-mono">
                   {spreadsheetData.rows.map((row, rIdx) => (
-                    <tr key={rIdx} className="hover:bg-slate-50 dark:hover:bg-white/[0.02]">
+                    <tr key={rIdx} className="hover:bg-slate-50">
                       {spreadsheetData.columns.map((col, cIdx) => (
-                        <td key={cIdx} className="p-2 whitespace-nowrap border-r border-slate-100 dark:border-white/[0.04]">
+                        <td key={cIdx} className="p-2 whitespace-nowrap border-r border-slate-100">
                           {row[col]}
                         </td>
                       ))}
@@ -168,13 +168,13 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
               </table>
             </div>
           ) : textContent !== null ? (
-            <pre className="w-full h-[65vh] p-4 rounded-lg bg-white dark:bg-[#14161f] border border-slate-200 dark:border-white/[0.06] text-xs font-mono text-slate-800 dark:text-slate-300 overflow-auto whitespace-pre-wrap selectable-text">
+            <pre className="w-full h-[65vh] p-4 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-800 overflow-auto whitespace-pre-wrap selectable-text">
               {textContent}
             </pre>
           ) : (
             <div className="text-center p-8 space-y-3">
               <FileText className="w-12 h-12 text-slate-400 mx-auto" />
-              <p className="text-sm text-slate-800 dark:text-slate-300 font-medium">{fileName}</p>
+              <p className="text-sm text-slate-800 font-medium">{fileName}</p>
               <p className="text-xs text-slate-500">Binary format converted. Ready for local download.</p>
               <button
                 onClick={handleDownload}

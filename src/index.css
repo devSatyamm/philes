@@ -4,50 +4,29 @@
 
 @layer base {
   :root {
-    --forge-bg: #eef3fb;
-    --forge-surface: #ffffff;
-    --forge-card: #ffffff;
-    --forge-card-hover: #f1f6fd;
-    --forge-border: rgba(186, 215, 248, 0.8);
-    --forge-text: #0f172a;
+    --philes-bg: #f8fafc;
+    --philes-surface: #ffffff;
+    --philes-card: #ffffff;
+    --philes-card-hover: #f1f5f9;
+    --philes-border: rgba(203, 213, 225, 0.85);
+    --philes-text: #0f172a;
     color-scheme: light;
   }
 
-  .dark {
-    --forge-bg: #07090e;
-    --forge-surface: #14161f;
-    --forge-card: #181b26;
-    --forge-card-hover: #1f2330;
-    --forge-border: rgba(255, 255, 255, 0.08);
-    --forge-text: #f1f5f9;
-    color-scheme: dark;
-  }
-
   body {
-    background-color: var(--forge-bg);
+    background-color: var(--philes-bg);
     background-image: url('./assets/bg-light.jpg');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    color: var(--forge-text);
+    color: var(--philes-text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
     user-select: none;
     min-height: 100vh;
-    transition: background-image 0.3s ease, background-color 0.2s ease, color 0.2s ease;
-  }
-
-  html.dark body,
-  .dark body {
-    background-color: var(--forge-bg);
-    background-image: url('./assets/bg-dark.jpg');
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
   }
 
   input, textarea, [contenteditable="true"], .selectable-text {
@@ -55,7 +34,7 @@
   }
 }
 
-/* Linear & Apple-style minimal sleek scrollbar */
+/* Minimal sleek light scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -67,14 +46,8 @@
   background: rgba(100, 116, 139, 0.25);
   border-radius: 9999px;
 }
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-}
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(100, 116, 139, 0.45);
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
 }
 
 /* Subtle interactive feedback */
