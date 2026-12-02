@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Philes is a premium, zero-upload universal offline file converter and desktop toolkit running completely in your browser." />
+    <meta name="keywords" content="offline file converter, pdf tools, local converter, zero-upload, pwa converter, private document converter" />
+    
+    <!-- Strict CSP to enforce zero outbound leaks and safe local execution -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self';" />
+    
+    <title>Philes — Universal Offline File Converter &amp; Toolkit</title>
+    <script>
+      (function() {
+        try {
+          document.documentElement.classList.remove('dark');
+          localStorage.removeItem('philes-theme');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index.source-CQhQ24x3.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-icons-BYDqa9u5.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-react-Cz7l6Bak.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-pdfjs-NcSkQvVQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-pdflib-D7jMPakx.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-jszip-CIiua8fH.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-mammoth-Kk6QxuTq.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-xlsx-CucQUWFE.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cnbe35E7.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body class="bg-[#f7f9fc] text-slate-900 antialiased selection:bg-blue-600/20 selection:text-blue-900 min-h-screen">
+    <div id="root"></div>
+  </body>
+</html>
