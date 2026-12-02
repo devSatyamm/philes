@@ -58,18 +58,10 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, activeTab }) => {
         {/* Left: Brandmark + Top Navigation */}
         <div className="flex items-center gap-8 h-full">
           <div
-            className="flex items-center gap-2.5 cursor-pointer shrink-0"
+            className="flex items-center cursor-pointer shrink-0"
             onClick={() => navigateAndClose('home')}
           >
-            <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm">
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-              </svg>
-            </div>
-            <span className="font-bold text-[15px] tracking-tight text-slate-900">
+            <span className="font-bold text-lg tracking-tight text-slate-900">
               Philes
             </span>
           </div>

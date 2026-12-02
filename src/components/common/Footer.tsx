@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Cpu, Heart, ExternalLink, Sparkles } from 'lucide-react';
+import { ShieldCheck, Cpu, Heart, ExternalLink } from 'lucide-react';
 
 interface FooterProps {
   onNavigate?: (tab: string, subTab?: string, initialTargetFormat?: string) => void;
@@ -13,10 +13,7 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Column 1: Brand & Mission (5 cols) */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <span className="text-base font-bold tracking-tight text-slate-900">
+              <span className="text-lg font-bold tracking-tight text-slate-900">
                 Philes
               </span>
               <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-200">
