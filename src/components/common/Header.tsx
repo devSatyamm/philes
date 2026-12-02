@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Search,
-  Settings as SettingsIcon,
   Download,
+  ChevronDown,
+  Menu,
   X,
-  ArrowRight
+  Settings as SettingsIcon
 } from 'lucide-react';
-import { TOOLS_CATALOG, ToolDefinition } from '../../services/toolsCatalog';
 
 interface HeaderProps {
   onNavigate: (tab: string, subTab?: string, initialTargetFormat?: string) => void;
@@ -14,14 +13,13 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ onNavigate, activeTab }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isInstalled, setIsInstalled] = useState<boolean>(false);
-  const searchRef = useRef<HTMLDivElement>(null);
+  const [pdfMenuOpen, setPdfMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pdfMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // PWA Install prompt
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e);
@@ -33,26 +31,15 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, activeTab }) => {
       setIsInstalled(true);
     }
 
-    // Keyboard shortcut '/' to search
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
-        e.preventDefault();
-        searchRef.current?.querySelector('input')?.focus();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-
-    // Close search dropdown on outside click
     const handleClickOutside = (e: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
-        setIsSearchOpen(false);
+      if (pdfMenuRef.current && !pdfMenuRef.current.contains(e.target as Node)) {
+        setPdfMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-      window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
@@ -70,135 +57,188 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, activeTab }) => {
     }
   };
 
-  const filteredTools = searchQuery.trim()
-    ? TOOLS_CATALOG.filter(
-        (t) =>
-          t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          t.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          t.categoryLabel.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          (t.targetFormat && t.targetFormat.toLowerCase().includes(searchQuery.toLowerCase()))
-      ).slice(0, 8)
-    : [];
-
-  const handleSelectTool = (tool: ToolDefinition) => {
-    setIsSearchOpen(false);
-    setSearchQuery('');
-    if (tool.viewTarget === 'pdf-tools') {
-      onNavigate('pdf-tools', tool.viewSubTab);
-    } else if (tool.viewTarget === 'devtools') {
-      onNavigate('devtools', tool.viewSubTab);
-    } else if (tool.viewTarget === 'archive') {
-      onNavigate('archive', tool.viewSubTab);
-    } else {
-      // Home / Universal converter
-      onNavigate('home', undefined, tool.targetFormat);
-    }
+  const navigateAndClose = (tab: string, subTab?: string) => {
+    setPdfMenuOpen(false);
+    setMobileMenuOpen(false);
+    onNavigate(tab, subTab);
   };
 
-  return (
-    <header className="h-[52px] border-b border-slate-200/80 bg-white/85 backdrop-blur-xl sticky top-0 z-40 px-4 md:px-6 flex items-center justify-between gap-4">
-      {/* Left: Brandmark & Name */}
-      <div
-        className="flex items-center gap-2.5 cursor-pointer shrink-0"
-        onClick={() => onNavigate('home')}
-      >
-        <div className="w-6 h-6 rounded-md bg-blue-600 flex items-center justify-center text-white shadow-sm">
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="16" y1="13" x2="8" y2="13" />
-            <line x1="16" y1="17" x2="8" y2="17" />
-          </svg>
-        </div>
-        <span className="font-bold text-sm tracking-tight text-slate-900">
-          Philes
-        </span>
-      </div>
+  const pdfQuickLinks = [
+    { label: 'Merge PDF', subTab: 'merge' },
+    { label: 'Split PDF', subTab: 'split' },
+    { label: 'Compress PDF', subTab: 'compress' },
+    { label: 'Rotate Pages', subTab: 'rotate' },
+    { label: 'Delete Pages', subTab: 'delete' },
+    { label: 'Add Watermark', subTab: 'watermark' },
+    { label: 'Page Numbers', subTab: 'numbers' },
+  ];
 
-      {/* Center: Search tools input */}
-      <div ref={searchRef} className="relative flex-1 max-w-md hidden sm:block">
-        <div className="relative">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setIsSearchOpen(true);
-            }}
-            onFocus={() => setIsSearchOpen(true)}
-            placeholder="Search tools... (Press / to search)"
-            className="w-full h-8 pl-8 pr-8 bg-slate-100/80 hover:bg-slate-100 focus:bg-white border border-slate-200 focus:border-blue-500/60 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:outline-none transition-colors"
-          />
-          {searchQuery && (
+  const navLinks = [
+    { id: 'home', label: 'Home' },
+    { id: 'all-tools', label: 'All Tools' },
+    { id: 'archive', label: 'Archives' },
+    { id: 'devtools', label: 'Dev Tools' },
+  ];
+
+  return (
+    <header className="border-b border-slate-200/90 bg-white/95 backdrop-blur-md sticky top-0 z-40">
+      <div className="max-w-[1280px] mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-6">
+        {/* Left: Brandmark + Top Navigation */}
+        <div className="flex items-center gap-8 h-full">
+          <div
+            className="flex items-center gap-2.5 cursor-pointer shrink-0"
+            onClick={() => navigateAndClose('home')}
+          >
+            <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm">
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <span className="font-bold text-[15px] tracking-tight text-slate-900">
+              Philes
+            </span>
+          </div>
+
+          {/* Desktop Horizontal Navigation Bar */}
+          <nav className="hidden md:flex items-center gap-1 h-full">
             <button
-              onClick={() => {
-                setSearchQuery('');
-                setIsSearchOpen(false);
-              }}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              onClick={() => navigateAndClose('home')}
+              className={`relative h-full px-3 flex items-center text-[13px] font-medium transition-colors ${
+                activeTab === 'home'
+                  ? 'text-blue-600 font-semibold'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
             >
-              <X className="w-3 h-3" />
+              Home
+              {activeTab === 'home' && (
+                <span className="absolute bottom-0 inset-x-3 h-[2px] bg-blue-600 rounded-t-full" />
+              )}
+            </button>
+
+            {/* PDF Tools Dropdown (Adobe style) */}
+            <div ref={pdfMenuRef} className="relative h-full flex items-center">
+              <button
+                onClick={() => setPdfMenuOpen((prev) => !prev)}
+                className={`relative h-full px-3 flex items-center gap-1 text-[13px] font-medium transition-colors ${
+                  activeTab === 'pdf-tools'
+                    ? 'text-blue-600 font-semibold'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <span>PDF Tools</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${pdfMenuOpen ? 'rotate-180' : ''}`} />
+                {activeTab === 'pdf-tools' && (
+                  <span className="absolute bottom-0 inset-x-3 h-[2px] bg-blue-600 rounded-t-full" />
+                )}
+              </button>
+
+              {pdfMenuOpen && (
+                <div className="absolute left-0 top-full mt-1 w-48 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-50">
+                  {pdfQuickLinks.map((item) => (
+                    <button
+                      key={item.subTab}
+                      onClick={() => navigateAndClose('pdf-tools', item.subTab)}
+                      className="w-full px-3.5 py-2 text-left text-[13px] text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {navLinks
+              .filter((l) => l.id !== 'home')
+              .map((item) => {
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => navigateAndClose(item.id)}
+                    className={`relative h-full px-3 flex items-center text-[13px] font-medium transition-colors ${
+                      isActive
+                        ? 'text-blue-600 font-semibold'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {item.label}
+                    {isActive && (
+                      <span className="absolute bottom-0 inset-x-3 h-[2px] bg-blue-600 rounded-t-full" />
+                    )}
+                  </button>
+                );
+              })}
+          </nav>
+        </div>
+
+        {/* Right: Actions */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {!isInstalled && (
+            <button
+              onClick={handleInstallClick}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 transition-colors"
+              title="Install as desktop utility application"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Install App</span>
             </button>
           )}
-        </div>
 
-        {/* Search Results Dropdown */}
-        {isSearchOpen && filteredTools.length > 0 && (
-          <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden z-50 divide-y divide-slate-100 animate-in fade-in duration-100">
-            {filteredTools.map((tool) => (
-              <button
-                key={tool.id}
-                onClick={() => handleSelectTool(tool)}
-                className="w-full px-3 py-2 text-left hover:bg-blue-50/70 flex items-center justify-between text-xs transition-colors group"
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-slate-800 group-hover:text-blue-600">
-                      {tool.name}
-                    </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200/70">
-                      {tool.categoryLabel}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">
-                    {tool.description}
-                  </p>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Right: Actions */}
-      <div className="flex items-center gap-2 sm:gap-3">
-        {/* PWA Install */}
-        {!isInstalled && (
           <button
-            onClick={handleInstallClick}
-            className="hidden md:flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors"
-            title="Install as native desktop utility application"
+            onClick={() => navigateAndClose('settings')}
+            className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+              activeTab === 'settings'
+                ? 'bg-blue-50 text-blue-600 border border-blue-200'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+            title="Settings & Privacy"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>Install</span>
+            <SettingsIcon className="w-3.5 h-3.5" />
+            <span>Settings</span>
           </button>
-        )}
 
-        {/* Settings Icon */}
-        <button
-          onClick={() => onNavigate('settings')}
-          className={`p-1.5 rounded-md transition-colors ${
-            activeTab === 'settings'
-              ? 'text-blue-600 bg-blue-50'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-          }`}
-          title="Settings & Privacy"
-        >
-          <SettingsIcon className="w-4 h-4" />
-        </button>
+          {/* Mobile Menu Toggle */}
+          <button
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Top Dropdown Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-md">
+          {[
+            { id: 'home', label: 'Home' },
+            { id: 'pdf-tools', label: 'PDF Tools' },
+            { id: 'all-tools', label: 'All Tools' },
+            { id: 'archive', label: 'Archives' },
+            { id: 'devtools', label: 'Dev Tools' },
+            { id: 'settings', label: 'Settings' },
+          ].map((item) => {
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => navigateAndClose(item.id)}
+                className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-blue-50 text-blue-600 font-semibold'
+                    : 'text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </header>
   );
 };
